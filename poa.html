@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Designing Course - Kids & Professional | Kanjurmarg Karve Nagar</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #3b82f6;
+        --secondary: #8b5cf6;
+        --accent: #06b6d4;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --bg-dark: #0f172a;
+        --bg-darker: #020617;
+        --card-bg: #1e293b;
+        --card-hover: #334155;
+        --border: #334155;
+        --text: #e2e8f0;
+        --text-muted: #94a3b8;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 50%,
+          var(--accent) 100%
+        );
+        color: white;
+        padding: 50px 30px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transform: translate(50%, -50%);
+      }
+
+      header h1 {
+        font-size: 2.8em;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+      }
+
+      header p {
+        font-size: 1.2em;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+      }
+
+      .contact-info {
+        margin-top: 20px;
+        font-size: 1em;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 14px 20px;
+        border-radius: 10px;
+        display: inline-block;
+        backdrop-filter: blur(10px);
+        position: relative;
+        z-index: 1;
+      }
+
+      .controls {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 250px;
+        padding: 12px 18px;
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        font-size: 1em;
+        background: var(--card-bg);
+        color: var(--text);
+        transition: all 0.3s ease;
+      }
+
+      .search-box:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        background: rgba(30, 41, 59, 0.8);
+      }
+
+      .search-box::placeholder {
+        color: var(--text-muted);
+      }
+
+      .track-selector {
+        display: flex;
+        gap: 10px;
+      }
+
+      .track-btn {
+        padding: 11px 22px;
+        border: 2px solid var(--border);
+        background: var(--card-bg);
+        color: var(--text);
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .track-btn:hover {
+        border-color: var(--primary);
+        background: rgba(59, 130, 246, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .track-btn.active {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        border-color: var(--primary);
+        box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        margin-bottom: 35px;
+      }
+
+      .stat-card {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.1) 0%,
+          rgba(139, 92, 246, 0.1) 100%
+        );
+        padding: 24px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: 0 12px 24px rgba(59, 130, 246, 0.2);
+      }
+
+      .stat-card h3 {
+        color: var(--text-muted);
+        font-size: 0.85em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+      }
+
+      .stat-value {
+        font-size: 2.5em;
+        font-weight: bold;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .track-section {
+        margin-bottom: 45px;
+        animation: fadeIn 0.6s ease;
+      }
+
+      .track-header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.1) 0%,
+          rgba(139, 92, 246, 0.05) 100%
+        );
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+
+      .track-icon {
+        font-size: 3em;
+        width: 70px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        border-radius: 12px;
+      }
+
+      .track-info h2 {
+        color: var(--text);
+        margin-bottom: 8px;
+        font-size: 1.8em;
+      }
+
+      .track-info p {
+        color: var(--text-muted);
+        font-size: 0.95em;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      thead {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.2) 0%,
+          rgba(139, 92, 246, 0.2) 100%
+        );
+      }
+
+      th {
+        padding: 18px;
+        text-align: left;
+        font-weight: 700;
+        color: var(--text);
+        border-bottom: 2px solid var(--border);
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      td {
+        padding: 16px 18px;
+        border-bottom: 1px solid rgba(52, 69, 97, 0.5);
+        transition: all 0.3s ease;
+      }
+
+      tbody tr {
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      tbody tr:hover {
+        background: rgba(59, 130, 246, 0.1);
+        transform: scale(1.01);
+        border-radius: 8px;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .module-title {
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 1.05em;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+      }
+
+      .badge:hover {
+        transform: scale(1.1);
+      }
+
+      .badge-primary {
+        background: rgba(59, 130, 246, 0.2);
+        color: var(--accent);
+        border: 1px solid rgba(59, 130, 246, 0.4);
+      }
+
+      .badge-success {
+        background: rgba(16, 185, 129, 0.2);
+        color: var(--success);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+      }
+
+      .badge-warning {
+        background: rgba(245, 158, 11, 0.2);
+        color: var(--warning);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal.show {
+        display: flex;
+      }
+
+      .modal-content {
+        background: var(--card-bg);
+        padding: 40px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        max-width: 600px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        animation: slideUp 0.3s ease;
+      }
+
+      .modal-close {
+        float: right;
+        font-size: 1.8em;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: none;
+        border: none;
+      }
+
+      .modal-close:hover {
+        color: var(--primary);
+        transform: rotate(90deg);
+      }
+
+      .modal h2 {
+        color: var(--text);
+        margin-bottom: 20px;
+        margin-top: 0;
+      }
+
+      .modal h4 {
+        color: var(--primary);
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+
+      .modal p {
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        line-height: 1.8;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px 20px;
+        color: var(--text-muted);
+        border-top: 1px solid var(--border);
+        margin-top: 50px;
+      }
+
+      .cta-button {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        padding: 14px 32px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 1em;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(59, 130, 246, 0.4);
+      }
+
+      .cta-button:active {
+        transform: translateY(-1px);
+      }
+
+      .enroll-btn {
+        background: linear-gradient(135deg, var(--success) 0%, var(--accent) 100%);
+        color: white;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9em;
+        transition: all 0.3s ease;
+      }
+
+      .enroll-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+        font-size: 1.1em;
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2em;
+        }
+
+        .controls {
+          flex-direction: column;
+        }
+
+        .search-box {
+          min-width: 100%;
+        }
+
+        .track-selector {
+          width: 100%;
+        }
+
+        .track-btn {
+          flex: 1;
+        }
+
+        .track-header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        table {
+          font-size: 0.9em;
+        }
+
+        th,
+        td {
+          padding: 12px;
+        }
+
+        .modal-content {
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎨 Web Designing Course</h1>
+        <p>Interactive Syllabus — Kids & Professional Tracks</p>
+        <div class="contact-info">📍 Kanjurmarg • Karve Nagar | 📞 <strong>9614128888</strong></div>
+      </header>
+
+      <div class="controls">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="🔍 Search modules, topics... (e.g., HTML, CSS, responsive, animations)"
+        />
+        <div class="track-selector">
+          <button class="track-btn active" data-track="all">All Tracks</button>
+          <button class="track-btn" data-track="kids">👧 Kids</button>
+          <button class="track-btn" data-track="pro">👨‍💼 Professional</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>📚 Total Modules</h3>
+          <div class="stat-value" id="totalModules">12</div>
+        </div>
+        <div class="stat-card">
+          <h3>⏱️ Total Hours</h3>
+          <div class="stat-value" id="totalHours">50</div>
+        </div>
+        <div class="stat-card">
+          <h3>⏳ Duration</h3>
+          <div class="stat-value">6-12 wks</div>
+        </div>
+        <div class="stat-card">
+          <h3>🚀 Projects</h3>
+          <div class="stat-value">8+</div>
+        </div>
+      </div>
+
+      <!-- KIDS TRACK -->
+      <div id="kids-section" class="track-section">
+        <div class="track-header">
+          <div class="track-icon">👧</div>
+          <div class="track-info">
+            <h2>Kids Web Designing Track</h2>
+            <p>
+              Age 8-14 • Playful, visual introduction to web design with block-based coding and
+              creative projects
+            </p>
+          </div>
+        </div>
+
+        <table id="kids-table">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Module</th>
+              <th>Topics</th>
+              <th>Learning Outcomes</th>
+              <th>Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td class="module-title">Intro to Web & Safety</td>
+              <td>How websites work, internet safety</td>
+              <td>Understand web fundamentals safely</td>
+              <td><span class="badge badge-primary">2 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('k1', 'Intro to Web & Safety', 'Learn how websites work and explore the internet safely. Understand browser basics and online etiquette.', ['What is a website?', 'Internet safety tips', 'Browser navigation', 'Basic web concepts'], '2')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td class="module-title">HTML Basics (Block + Code)</td>
+              <td>Headings, paragraphs, images, links</td>
+              <td>Create simple structured webpages</td>
+              <td><span class="badge badge-primary">4 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('k2', 'HTML Basics', 'Learn HTML fundamentals through visual blocks and code. Create your first webpage!', ['HTML tags', 'Headings & paragraphs', 'Images & links', 'Lists'], '4')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td class="module-title">CSS — Colors & Fonts</td>
+              <td>Colors, fonts, spacing, layouts</td>
+              <td>Style and decorate web content creatively</td>
+              <td><span class="badge badge-primary">4 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('k3', 'CSS - Colors & Fonts', 'Explore CSS styling to make your pages beautiful. Learn colors, fonts, and spacing.', ['Color properties', 'Font styling', 'Margins & padding', 'Basic layouts'], '4')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td class="module-title">Interactive Elements</td>
+              <td>Forms, buttons, CSS transitions, animations</td>
+              <td>Add interactivity and smooth movement</td>
+              <td><span class="badge badge-primary">4 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('k4', 'Interactive Elements', 'Create interactive forms and animated elements. Bring your pages to life!', ['Forms & buttons', 'CSS transitions', 'Keyframe animations', 'Hover effects'], '4')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td class="module-title">Mini Projects & Showcase</td>
+              <td>Portfolio page, animated landing page</td>
+              <td>Complete and present 2 real projects</td>
+              <td><span class="badge badge-success">6 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('k5', 'Mini Projects', 'Build real-world projects from scratch. Create a portfolio and animated landing page!', ['Project planning', 'Build & deploy', 'Presentation skills', 'Peer feedback'], '6')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PROFESSIONAL TRACK -->
+      <div id="pro-section" class="track-section">
+        <div class="track-header">
+          <div class="track-icon">👨‍💼</div>
+          <div class="track-info">
+            <h2>Professional Web Designing Track</h2>
+            <p>
+              Comprehensive modern web design with HTML5, CSS3, JavaScript, responsive design, UI/UX
+              and portfolio readiness
+            </p>
+          </div>
+        </div>
+
+        <table id="pro-table">
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Core Topics</th>
+              <th>Learning Outcomes</th>
+              <th>Hours</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="module-title">HTML5 & Semantics</td>
+              <td>Semantic tags, forms, accessibility</td>
+              <td>Build accessible, structured pages professionally</td>
+              <td><span class="badge badge-primary">6 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('p1', 'HTML5 & Semantics', 'Master semantic HTML5 markup for better accessibility and SEO. Professional-grade structure.', ['Semantic tags', 'Forms & validation', 'Accessibility (a11y)', 'Meta tags & SEO'], '6')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="module-title">CSS3 Layout & Styling</td>
+              <td>Flexbox, Grid, responsive, animations</td>
+              <td>Create modern, responsive layouts with ease</td>
+              <td><span class="badge badge-primary">8 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('p2', 'CSS3 Layout', 'Master Flexbox and Grid for professional layouts. Create responsive designs that work everywhere.', ['Flexbox layouts', 'CSS Grid', 'Responsive design', 'Media queries'], '8')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="module-title">Advanced Styling</td>
+              <td>CSS variables, transforms, animations</td>
+              <td>Design polished, interactive interfaces</td>
+              <td><span class="badge badge-primary">6 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('p3', 'Advanced Styling', 'Create stunning visual effects and animations. Build polished professional UIs.', ['CSS variables', 'Transforms & transitions', 'Advanced animations', 'Glassmorphism effects'], '6')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="module-title">JavaScript & DOM</td>
+              <td>ES6, DOM manipulation, events, APIs</td>
+              <td>Build fully interactive applications</td>
+              <td><span class="badge badge-warning">10 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('p4', 'JavaScript & DOM', 'Learn modern JavaScript (ES6+) to build interactive web applications. Consume APIs.', ['ES6+ features', 'DOM manipulation', 'Event handling', 'Fetch API & AJAX'], '10')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="module-title">Responsive Web Design</td>
+              <td>Mobile-first, testing, optimization</td>
+              <td>Create mobile-friendly experiences</td>
+              <td><span class="badge badge-primary">6 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('p5', 'Responsive Design', 'Master mobile-first approach and cross-device testing. Optimize for all screen sizes.', ['Mobile-first design', 'Responsive images', 'Device testing', 'Performance optimization'], '6')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="module-title">Tooling & Deployment</td>
+              <td>Git, GitHub, Netlify, hosting</td>
+              <td>Deploy and version control like a pro</td>
+              <td><span class="badge badge-primary">6 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('p6', 'Tooling & Deployment', 'Learn Git workflow, GitHub collaboration, and deploy to production. Professional workflow.', ['Git & GitHub', 'Version control', 'Netlify deployment', 'Domain & hosting'], '6')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="module-title">UI/UX & Portfolio</td>
+              <td>Design principles, wireframes, Figma</td>
+              <td>Deliver portfolio-ready professional designs</td>
+              <td><span class="badge badge-success">8 hrs</span></td>
+              <td>
+                <button
+                  class="enroll-btn"
+                  onclick="showModal('p7', 'UI/UX & Portfolio', 'Design principles, wireframing, and Figma. Build a stunning portfolio website.', ['Design principles', 'Wireframing & prototyping', 'Figma basics', 'Portfolio building'], '8')"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="text-align: center; margin-top: 40px; padding: 20px">
+        <button class="cta-button" onclick="downloadSyllabus()">📥 Download Full Syllabus</button>
+        <button
+          class="cta-button"
+          onclick="enrollNow()"
+          style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); margin-left: 15px"
+        >
+          🎯 Enroll Now
+        </button>
+      </div>
+
+      <footer>
+        <p><strong>Code Insight Academy</strong> • Kanjurmarg Karve Nagar, Mumbai</p>
+        <p>📞 <strong>9614128888</strong> | 📧 <strong>contact@codeinsight.com</strong></p>
+        <p>Classroom • Online • Weekend Batches • Corporate Training</p>
+        <p style="margin-top: 20px; font-size: 0.9em">
+          © 2024 All Rights Reserved | Interactive Syllabus
+        </p>
+      </footer>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <h2 id="modal-title"></h2>
+        <p id="modal-desc"></p>
+
+        <h4>📚 Topics Covered</h4>
+        <ul id="modal-topics" style="color: var(--text-muted); margin-left: 20px"></ul>
+
+        <h4>🎯 Learning Outcomes</h4>
+        <p id="modal-outcome"></p>
+
+        <h4>⏱️ Duration</h4>
+        <p id="modal-hours"></p>
+
+        <button class="cta-button" style="margin-top: 25px; width: 100%" onclick="enrollModule()">
+          🎯 Enroll in This Module
+        </button>
+        <button class="track-btn" style="margin-top: 12px; width: 100%" onclick="closeModal()">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const trackButtons = document.querySelectorAll('.track-btn');
+      const kidsSection = document.getElementById('kids-section');
+      const proSection = document.getElementById('pro-section');
+      const searchInput = document.getElementById('searchInput');
+      const modal = document.getElementById('modal');
+
+      const moduleData = {
+        k1: {
+          title: 'Intro to Web & Safety',
+          desc: 'Learn how websites work and explore the internet safely.',
+          hours: '2 hours',
+        },
+        k2: {
+          title: 'HTML Basics',
+          desc: 'Learn HTML fundamentals through visual blocks and code.',
+          hours: '4 hours',
+        },
+        k3: {
+          title: 'CSS - Colors & Fonts',
+          desc: 'Explore CSS styling to make your pages beautiful.',
+          hours: '4 hours',
+        },
+        k4: {
+          title: 'Interactive Elements',
+          desc: 'Create interactive forms and animated elements.',
+          hours: '4 hours',
+        },
+        k5: {
+          title: 'Mini Projects',
+          desc: 'Build real-world projects from scratch.',
+          hours: '6 hours',
+        },
+        p1: {
+          title: 'HTML5 & Semantics',
+          desc: 'Master semantic HTML5 markup for better accessibility.',
+          hours: '6 hours',
+        },
+        p2: {
+          title: 'CSS3 Layout',
+          desc: 'Master Flexbox and Grid for professional layouts.',
+          hours: '8 hours',
+        },
+        p3: {
+          title: 'Advanced Styling',
+          desc: 'Create stunning visual effects and animations.',
+          hours: '6 hours',
+        },
+        p4: {
+          title: 'JavaScript & DOM',
+          desc: 'Learn modern JavaScript to build interactive apps.',
+          hours: '10 hours',
+        },
+        p5: {
+          title: 'Responsive Design',
+          desc: 'Master mobile-first approach and cross-device testing.',
+          hours: '6 hours',
+        },
+        p6: {
+          title: 'Tooling & Deployment',
+          desc: 'Learn Git workflow and deploy to production.',
+          hours: '6 hours',
+        },
+        p7: {
+          title: 'UI/UX & Portfolio',
+          desc: 'Design principles and build a stunning portfolio.',
+          hours: '8 hours',
+        },
+      };
+
+      function showModal(moduleId, title, desc, topics, hours) {
+        document.getElementById('modal-title').textContent = '📖 ' + title;
+        document.getElementById('modal-desc').textContent = desc;
+
+        const topicsList = document.getElementById('modal-topics');
+        topicsList.innerHTML = '';
+        topics.forEach((topic) => {
+          const li = document.createElement('li');
+          li.textContent = topic;
+          li.style.marginBottom = '8px';
+          topicsList.appendChild(li);
+        });
+
+        document.getElementById('modal-outcome').textContent =
+          'Complete hands-on projects and gain practical skills in ' +
+          title.toLowerCase() +
+          '. Certificate upon completion.';
+        document.getElementById('modal-hours').innerHTML =
+          '<strong>' + hours + ' hours</strong> of instructor-led training';
+
+        modal.classList.add('show');
+      }
+
+      function closeModal() {
+        modal.classList.remove('show');
+      }
+
+      function enrollModule() {
+        alert(
+          '🎉 Thank you for your interest!\n\nOur team will contact you shortly at 9614128888 to confirm enrollment and batch details.\n\nOr call us directly: 9614128888'
+        );
+        closeModal();
+      }
+
+      function enrollNow() {
+        alert(
+          '🎯 Enrollment Information\n\n📞 Phone: 9614128888\n📧 Email: contact@codeinsight.com\n📍 Location: Kanjurmarg, Karve Nagar, Mumbai\n\nAvailable modes:\n✅ In-person classroom\n✅ Online live sessions\n✅ Weekend batches\n✅ Corporate training\n\nContact us to get started!'
+        );
+      }
+
+      function downloadSyllabus() {
+        alert(
+          "📄 Syllabus Download\n\n📞 Call: 9614128888\nOr email us to receive the complete syllabus PDF\n\nWe'll also send you:\n✓ Course schedule\n✓ Curriculum details\n✓ Pricing information\n✓ Payment options"
+        );
+      }
+
+      // Track selection
+      trackButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          trackButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const track = btn.getAttribute('data-track');
+          filterTracks(track);
+          updateStats();
+        });
+      });
+
+      function filterTracks(track) {
+        if (track === 'all') {
+          kidsSection.style.display = 'block';
+          proSection.style.display = 'block';
+        } else if (track === 'kids') {
+          kidsSection.style.display = 'block';
+          proSection.style.display = 'none';
+        } else if (track === 'pro') {
+          kidsSection.style.display = 'none';
+          proSection.style.display = 'block';
+        }
+        updateStats();
+      }
+
+      function updateStats() {
+        const activeTrack = document.querySelector('.track-btn.active').getAttribute('data-track');
+        let modules = 0,
+          hours = 0;
+
+        if (activeTrack === 'all' || activeTrack === 'kids') {
+          modules += 5;
+          hours += 20;
+        }
+        if (activeTrack === 'all' || activeTrack === 'pro') {
+          modules += 7;
+          hours += 50;
+        }
+
+        document.getElementById('totalModules').textContent = modules;
+        document.getElementById('totalHours').textContent = hours;
+      }
+
+      // Search functionality
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        const kidsRows = document.querySelectorAll('#kids-table tbody tr');
+        const proRows = document.querySelectorAll('#pro-table tbody tr');
+
+        let kidsVisible = 0;
+        let proVisible = 0;
+
+        kidsRows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          if (query === '' || text.includes(query)) {
+            row.style.display = '';
+            kidsVisible++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        proRows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          if (query === '' || text.includes(query)) {
+            row.style.display = '';
+            proVisible++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        // Show/hide sections based on results
+        const activeTrack = document.querySelector('.track-btn.active').getAttribute('data-track');
+
+        if (activeTrack === 'all' || activeTrack === 'kids') {
+          if (kidsVisible === 0 && query !== '') {
+            document.getElementById('kids-table').style.opacity = '0.5';
+          } else {
+            document.getElementById('kids-table').style.opacity = '1';
+          }
+        }
+
+        if (activeTrack === 'all' || activeTrack === 'pro') {
+          if (proVisible === 0 && query !== '') {
+            document.getElementById('pro-table').style.opacity = '0.5';
+          } else {
+            document.getElementById('pro-table').style.opacity = '1';
+          }
+        }
+      });
+
+      // Close modal when clicking outside
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Keyboard shortcut
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+    </script>
+  </body>
+</html>
